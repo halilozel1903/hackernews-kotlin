@@ -74,7 +74,7 @@ object Repositories {
 
     private fun client(retries: Int) = HackerNewsClient {
         engine = OkHttp.create()
-        userAgent = "hackernews-kotlin-sample/1.0.0 (+https://github.com/halilozel1903/hackernews-kotlin)"
+        userAgent = "hackernews-kotlin-sample/1.1.0 (+https://github.com/halilozel1903/hackernews-kotlin)"
         maxConcurrency = 8
         this.retries = retries
     }

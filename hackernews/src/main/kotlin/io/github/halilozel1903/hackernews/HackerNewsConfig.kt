@@ -24,7 +24,7 @@ public class HackerNewsConfig internal constructor() {
     public var transport: HackerNewsTransport? = null
 
     /** Sent with every request. */
-    public var userAgent: String = "hackernews-kotlin/1.0.0 (+https://github.com/halilozel1903/hackernews-kotlin)"
+    public var userAgent: String = "hackernews-kotlin/1.1.0 (+https://github.com/halilozel1903/hackernews-kotlin)"
 
     /** Timeout of one request, in milliseconds. */
     public var requestTimeoutMillis: Long = 20_000
