@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/hackernews-kotlin/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/hackernews-kotlin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/hackernews-kotlin"><img src="https://jitpack.io/v/halilozel1903/hackernews-kotlin.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Hacker%20News%20API-v0-FF6600?logo=ycombinator&logoColor=white" alt="Hacker News API v0">
   <img src="https://img.shields.io/badge/Ktor-3.6-087CFA?logo=ktor&logoColor=white" alt="Ktor 3.6">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -95,13 +95,13 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.hackernews-kotlin:hackernews:1.0.0")
+    implementation("com.github.halilozel1903.hackernews-kotlin:hackernews:1.1.0")
 
     // Optional: Jetpack Compose helpers (HTML as AnnotatedString, relative time, comment indentation).
-    implementation("com.github.halilozel1903.hackernews-kotlin:hackernews-compose:1.0.0")
+    implementation("com.github.halilozel1903.hackernews-kotlin:hackernews-compose:1.1.0")
 
     // Optional: use OkHttp instead of Ktor's CIO engine.
-    implementation("io.ktor:ktor-client-okhttp:3.6.0")
+    implementation("io.ktor:ktor-client-okhttp:3.6.3")
 }
 ```
 
@@ -275,13 +275,24 @@ The Hacker News API is free and has no documented rate limit, but every item is 
 | `hackernews-compose` | Jetpack Compose: `HnHtmlText`, `toAnnotatedString`, `rememberRelativeTime`, `Modifier.commentIndent`. Published as `hackernews-compose` |
 | `sample` | The reader app for phones and tablets, with live screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · Ktor 3.6 (CIO, OkHttp) · kotlinx.serialization · kotlinx.coroutines · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Material 3 · GitHub Actions with Android emulators
+Kotlin 2.5 · Ktor 3.6 (CIO, OkHttp) · kotlinx.serialization · kotlinx.coroutines · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Material 3 · GitHub Actions with Android emulators
 
 ## Legal
 
 Hacker News is run by Y Combinator. This project is not affiliated with or endorsed by Y Combinator. Data comes from the [official Hacker News API](https://github.com/HackerNews/API); the screenshots show stories, comments and profiles as they were on Hacker News when CI captured them, and their text belongs to its authors.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
